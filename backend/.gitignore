@@ -1,0 +1,14 @@
+.vs/
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+*.cache
+*.log
+.env
+.env.*
+!.env.example
+**/confidential.json
+node_modules/
+dist/
