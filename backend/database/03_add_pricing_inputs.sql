@@ -1,10 +1,4 @@
--- Run this against an existing pricing_model_db before starting the updated API.
--- Historical rows keep NULL for inputs that were not previously stored.
-ALTER TABLE pricing_results ADD COLUMN IF NOT EXISTS spot_price DOUBLE PRECISION;
-ALTER TABLE pricing_results ADD COLUMN IF NOT EXISTS strike_price DOUBLE PRECISION;
-ALTER TABLE pricing_results ADD COLUMN IF NOT EXISTS volatility DOUBLE PRECISION;
-ALTER TABLE pricing_results ADD COLUMN IF NOT EXISTS risk_free_rate DOUBLE PRECISION;
-ALTER TABLE pricing_results ADD COLUMN IF NOT EXISTS time_to_maturity DOUBLE PRECISION;
+
 
 DROP PROCEDURE IF EXISTS sp_save_pricing_result(
     UUID, TEXT, DOUBLE PRECISION, TEXT, TEXT, TEXT, INTEGER, INTEGER,
