@@ -20,13 +20,7 @@ The app supports European calls and puts on a non-dividend-paying underlying. Ma
 
 The option price is quoted per underlying unit. Contract count and multiplier scale the Delta exposure, not the displayed option price. The hedge is a theoretical, instantaneous Delta-neutral position. The app does not execute trades or continuously rebalance a portfolio.
 
-## Database setup
-
-Use PostgreSQL and database name `pricing_model_db`.
-
-For a new database, run `backend/database/01_create_database.sql` while connected to the default `postgres` database, then run `backend/database/02_schema_and_procedures.sql` while connected to `pricing_model_db`.
-
-If the database was created using the earlier schema, run `backend/database/03_add_pricing_inputs.sql` against `pricing_model_db` to add the five original market inputs to `pricing_results` and update the save procedure. Existing rows keep `NULL` for inputs that were not stored before.
+## Database
 
 The API reads its connection string from `backend/src/PricingModel.WebApi/confidential.json`. Create that local file with this shape and use your PostgreSQL credentials:
 
@@ -37,13 +31,6 @@ The API reads its connection string from `backend/src/PricingModel.WebApi/confid
   }
 }
 ```
-
-The real file is gitignored and should not be committed.
-
-The two existing tables are:
-
-- `pricing_results` stores each quote, its market inputs, model, price, available Greeks, and timestamp.
-- `hedging_log` stores optional Black–Scholes hedge results, linked to their pricing row by `quote_id`.
 
 ## Run locally
 
