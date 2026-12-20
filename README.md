@@ -1,6 +1,6 @@
 # Pricing Model
 
-A small options-pricing and delta-hedging demo with an ASP.NET Core API, PostgreSQL persistence, and a React UI.
+Options-pricing and delta-hedging demo with ASP.NET Core API, PostgreSQL, and React UI.
 
 ## Architecture
 
